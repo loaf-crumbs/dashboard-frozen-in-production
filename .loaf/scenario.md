@@ -1,0 +1,5 @@
+An internal ops dashboard shows three live numbers for the on-call team: signups today, active users right now, and revenue today. The page polls a single endpoint, `/api/metrics`, every couple of seconds and repaints the cards. There's a "synced HH:MM:SS" stamp in the corner so you can see at a glance that the data is fresh.
+
+Run it locally with `npm run dev` and it behaves exactly as designed — the numbers drift, the sync time advances, the manual Refresh button pulls new values. Ship it, though, and the dashboard is a photograph. On the deployed build the cards never move, the sync stamp is stuck on whatever time it first rendered, and Refresh does nothing. Wait a minute, wait ten, hard-reload the tab — same frozen snapshot.
+
+The browser isn't the problem: `curl` the deployed `/api/metrics` twice, several seconds apart, and you get byte-for-byte identical JSON, even though the function behind it computes a brand-new value (including a fresh timestamp) on every call. To reproduce it the way users see it, build and start the production server rather than the dev server. Something between "compute the metrics" and "answer the request" is only happening once.

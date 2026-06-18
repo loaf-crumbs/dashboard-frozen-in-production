@@ -1,0 +1,4 @@
+- In the production build, the dashboard numbers and the sync time change over time
+- Hitting `/api/metrics` twice returns different, current data on each request
+- Clicking Refresh pulls a newer snapshot, no redeploy required
+- The dev experience still works exactly as before
