@@ -1,5 +1,5 @@
 {
-  "title": "The dashboard that freezes in production",
+  "title": "Dashboard that freezes in production",
   "tagline": "Every metric ticks along with the dev server. Run the production build and time stops.",
   "difficulty": "chewy",
   "stack": "next",
